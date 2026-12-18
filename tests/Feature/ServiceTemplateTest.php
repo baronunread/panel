@@ -256,6 +256,25 @@ test('ChainOS takes its https domain as its address, and the tunnel address when
         ->and($compose)->toContain('data:/data');
 });
 
+test('sproutd deploys with a pinned image, named volumes and a readiness check', function () {
+    [$workspace, , $url] = templateMachine();
+
+    $this->actingAs($workspace->owner)->postJson($url, [
+        'template' => 'sproutd',
+        'service' => 'sproutd',
+    ])->assertAccepted();
+
+    $job = sentJob();
+    $compose = $job['files']['compose.yaml'];
+
+    expect($job['env']['PORT'])->toBe(8787)
+        ->and($job['health']['path'])->toBe('/ready')
+        ->and($compose)->toContain('image: ghcr.io/sproutboat/sproutd:2026.12.18')
+        ->and($compose)->not->toContain(':latest')
+        ->and($compose)->toContain('127.0.0.1:${PORT}:8787')
+        ->and($compose)->toContain('apps:/apps', 'data:/data', 'cache:/cache');
+});
+
 test('OpenBao keeps its data in raft on the 2.7 image, since OpenBao 2.7.0 has no file storage', function () {
     [$workspace, , $url] = templateMachine();
 

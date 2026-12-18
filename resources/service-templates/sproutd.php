@@ -3,7 +3,7 @@
 return [
     'name' => 'sproutd',
     'category' => 'Infrastructure',
-    'description' => 'Run Cloudflare Workers-style apps on your own Linux server, compiled ahead of time to native code.',
+    'description' => 'Run Cloudflare Workers-style apps on your own Linux server, compiled ahead of time to native code. Maintained by the Sproutboat team.',
     'icon' => 'server',
     'kind' => 'compose',
     'port' => 8787,
@@ -16,7 +16,7 @@ return [
         'compose.yaml' => <<<'YAML'
 services:
   sproutd:
-    image: ghcr.io/sproutboat/sproutd:latest
+    image: ghcr.io/sproutboat/sproutd:2026.12.18
     restart: unless-stopped
     ports:
       - "127.0.0.1:${PORT}:8787"

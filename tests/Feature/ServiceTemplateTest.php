@@ -267,7 +267,7 @@ test('sproutd deploys with a pinned image, named volumes and a readiness check',
     $job = sentJob();
     $compose = $job['files']['compose.yaml'];
 
-    expect($job['env']['PORT'])->toBe(8787)
+    expect($job['env']['PORT'])->toBe('8787')
         ->and($job['health']['path'])->toBe('/ready')
         ->and($compose)->toContain('image: ghcr.io/sproutboat/sproutd:2026.12.18')
         ->and($compose)->not->toContain(':latest')
